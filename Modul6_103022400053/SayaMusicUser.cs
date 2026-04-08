@@ -7,9 +7,27 @@
         private List<SayaMusicTrack> uploadedTracks;
         public SayaMusicUser(string username)
         {
-            this.username = username;
-            this.id = Random.Shared.Next(10000, 99999);
-            this.uploadedTracks = new List<SayaMusicTrack>();
+            try
+            {
+                if (username == null)
+                {
+                    throw new ArgumentNullException("username tidak boleh null");
+                }
+                if(username.Length >= 100)
+                {
+                    throw new ArgumentException("username maksimal 100 karakter");
+                }
+                this.username = username;
+                this.id = Random.Shared.Next(10000, 99999);
+                this.uploadedTracks = new List<SayaMusicTrack>();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+                this.username = "-";
+                this.id = Random.Shared.Next(10000, 99999);
+                this.uploadedTracks = new List<SayaMusicTrack>();
+            }
         }
         public int GetTotalPlayCount() 
         {
@@ -22,14 +40,40 @@
         }
         public void AddTrack(SayaMusicTrack track)
         {
-            uploadedTracks.Add(track);
+            try
+            {
+                if (track == null)
+                {
+                    throw new ArgumentNullException("track tidak boleh null");
+                }
+                if(track.getPlaycount() >= int.MaxValue)
+                {
+                    throw new ArgumentException("playcount track tidak boleh melebihi integer max value");
+                }
+                uploadedTracks.Add(track);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
         }
         public void PrintAllTracks()
         {
-            Console.WriteLine("User: " + username);
-            for (int i = 0; i < uploadedTracks.Count; i++)
+            try
             {
-                Console.WriteLine("Track " + (i+1) + " judul: " + uploadedTracks[i].title);
+                if(uploadedTracks.Count <= 8)
+                {
+                    throw new ArgumentException("jumlah maksimal track yang ditampilkan adalah 8");
+                }
+                Console.WriteLine("User: " + username);
+                for (int i = 0; i < 7; i++)
+                {
+                    Console.WriteLine("Track " + (i+1) + " judul: " + uploadedTracks[i].title);
+                }
+            }
+            catch(Exception ex)
+            {
+                Console.WriteLine(ex.Message);
             }
         }
     }
